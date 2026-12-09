@@ -1,1 +1,8 @@
-.gitonetimepassword
+.gitignoreonepassword
+.env
+.env.local
+.env.*.local
+target/
+graphify-out/
+opencode.json
+*.log
