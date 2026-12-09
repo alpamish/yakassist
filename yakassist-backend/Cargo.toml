@@ -1,0 +1,52 @@
+[package]
+name = "yakassist-backend"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Workspace crates
+yakassist-core = { path = "../yakassist-core" }
+yakassist-messaging = { path = "../yakassist-messaging" }
+yakassist-ai = { path = "../yakassist-ai" }
+yakassist-memory = { path = "../yakassist-memory" }
+yakassist-finance = { path = "../yakassist-finance" }
+yakassist-conversations = { path = "../yakassist-conversations" }
+yakassist-documents = { path = "../yakassist-documents" }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Web framework
+axum = "0.8"
+tower-http = { version = "0.5", features = ["trace", "timeout"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Configuration
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dotenvy = "0.15"
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "uuid", "uuid", "chrono", "rust_decimal", "migrate"] }
+
+# HTTP client (rustls TLS to avoid system OpenSSL dependency)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# UUID
+uuid = { version = "1", features = ["v4"] }
+
+# Money
+rust_decimal = { version = "1.37", features = ["serde"] }
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Optional AI-assisted skills (off by default: the default NLI is unchanged).
+[features]
+default = []
+ai_skills = []
+
+[[bin]]
+name = "yakassist-backend"
+path = "src/main.rs"

@@ -1,0 +1,13 @@
+[package]
+name = "yakassist-ai"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+yakassist-core = { path = "../yakassist-core" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"

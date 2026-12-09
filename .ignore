@@ -1,0 +1,32 @@
+# Secrets — never sync credentials
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+
+# Rust build artifacts
+target/
+**/target/
+
+# Local data, uploads, databases, logs
+data/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# Generated / local tooling output
+graphify-out/
+.hermes/
+opencode.json
+
+# Large local binaries
+*.AppImage
+
+# OS files
+.DS_Store
+Thumbs.db

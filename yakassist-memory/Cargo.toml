@@ -1,0 +1,14 @@
+[package]
+name = "yakassist-memory"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+yakassist-core = { path = "../yakassist-core" }
+
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "uuid", "uuid", "chrono", "rust_decimal", "migrate"] }
+serde = { version = "1", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+rust_decimal = { version = "1.37", features = ["serde"] }
+tracing = "0.1"

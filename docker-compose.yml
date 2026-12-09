@@ -1,0 +1,56 @@
+# Yakhshi Assistant — local development infrastructure.
+#
+# Run:  docker compose up -d
+# Then:  apply migrations (see .env.example and DEPLOYMENT notes)
+#
+# Services:
+#   postgres    — PostgreSQL 17 with the yakassist database
+#   minio       — S3-compatible object storage for attachments (dev)
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: yakassist-postgres
+    environment:
+      POSTGRES_USER: yakhshi
+      POSTGRES_PASSWORD: yakhshi
+      POSTGRES_DB: yakhshi
+      PGDATA: /var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    volumes:
+      - yakassist-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yakhshi -d yakhshi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:RELEASE.2025-06-23T19-58-45Z
+    container_name: yakassist-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - yakassist-minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Optional: migration runner companion (manual):
+  #   migrate:
+  #     image: ghcr.io/ballistaio/migrate:latest
+  #     depends_on: postgres
+
+volumes:
+  yakassist-postgres-data:
+  yakassist-minio-data:
